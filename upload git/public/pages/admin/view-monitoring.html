@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoring Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/admin-dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Exam Portal</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="manage-users.html">Manage Users</a>
+                <a href="monitor-exams.html" class="active">Monitor Exams</a>
+                <a href="results-overview.html">Results Overview</a>
+                <a href="profile.html">Profile</a>
+                <a href="../login.html">Logout</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-setting dark-toggle">Dark Mode 🌙</a>
+                <a href="#" class="sidebar-setting">Help ❓</a>
+                <a href="#" class="sidebar-setting">Settings ⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Live Monitoring Details</h1>
+                <div class="profile-box">
+                    <span>AD</span>
+                </div>
+            </header>
+
+            <!-- Student & Exam Info -->
+            <section class="monitor-card">
+
+                <h2>Student Information</h2>
+
+                <div class="info-grid">
+                    <p><strong>Name:</strong> <span id="studentName"></span></p>
+                    <p><strong>Exam:</strong> <span id="examName"></span></p>
+                    <p><strong>OS:</strong> <span id="os"></span></p>
+                    <p><strong>Browser:</strong> <span id="browser"></span></p>
+                    <p><strong>IP Address:</strong> <span id="ip"></span></p>
+                    <p><strong>Fullscreen:</strong> <span id="fullscreen"></span></p>
+                </div>
+
+            </section>
+
+            <!-- Risk Summary -->
+            <section class="monitor-card">
+
+                <h2>Risk Summary</h2>
+
+                <div class="risk-summary">
+                    <span class="risk" id="riskBadge"></span>
+                    <p>Total Violations: <span id="totalViolations"></span></p>
+                    <p>Tab Switch: <span id="tabSwitchCount"></span></p>
+                    <p>Key Flag: <span id="keyFlagStatus"></span></p>
+                </div>
+
+            </section>
+
+            <!-- Violation Timeline -->
+            <section class="monitor-card">
+
+                <h2>Violation Log</h2>
+
+                <div class="violation-log" id="violationLog">
+
+                </div>
+
+            </section>
+
+            <!-- Live Screen Placeholder -->
+            <section class="monitor-card">
+
+                <h2>Live Screen Monitoring</h2>
+
+                <div class="screen-placeholder">
+                    Live screen preview will appear here
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../../js/socket.js"></script>
+    <script src="../../js/common.js"></script>
+    <script type="module" src="../../js/admin/view-monitoring.js"></script>
+</body>
+
+</html>

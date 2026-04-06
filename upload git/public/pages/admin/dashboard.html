@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../../css/admin-dashboard.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Exam Portal</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="manage-users.html">Manage Users</a>
+                <a href="monitor-exams.html">Monitor Exams</a>
+                <a href="results-overview.html">Results Overview</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" id="logoutBtn">Logout</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-setting dark-toggle">Dark Mode 🌙</a>
+                <a href="#" class="sidebar-setting">Help ❓</a>
+                <a href="#" class="sidebar-setting">Settings ⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <h1>Admin Dashboard</h1>
+                <div class="profile-box">
+                    <span>AD</span>
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Faculty</h3>
+                    <p id="totalFaculty"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Exams</h3>
+                    <p id="totalExams"></p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Exams</h3>
+                    <p id="activeExams"></p>
+                </div>
+
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="recent-section">
+
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                </div>
+
+                <div class="table-container">
+                    <table class="submission-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const token = localStorage.getItem("token");
+            let user = null;
+
+            try {
+                user = JSON.parse(localStorage.getItem("user"));
+            } catch (e) {
+                console.error("Invalid user data in localStorage");
+            }
+
+            if (!token || !user || user.role !== "admin") {
+                alert("Unauthorized access. Please login.");
+                window.location.href = "../login.html?role=admin";
+                return;
+            }
+
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const logoutBtn = document.getElementById("logoutBtn");
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+
+                    window.location.href = "../login.html?role=admin";
+                });
+            }
+
+        });
+    </script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../../js/socket.js"></script>
+    <script src="../../js/common.js"></script>
+    <script type="module" src="../../js/admin/admin-dashboard.js"></script>
+
+</body>
+
+</html>

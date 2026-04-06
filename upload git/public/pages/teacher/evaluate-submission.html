@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluate Submission</title>
+    <link rel="stylesheet" href="../../css/teacher-dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Exam Portal</h2>
+                <p>Faculty Panel</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="create-exam.html">Create Exam</a>
+                <a href="manage-exams.html">Manage Exams</a>
+                <a href="submissions.html" class="active">Submissions</a>
+                <a href="results.html">Results</a>
+                <a href="profile.html">Profile</a>
+                <a href="../login.html">Logout</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-setting dark-toggle">Dark Mode 🌙</a>
+                <a href="#" class="sidebar-setting">Help ❓</a>
+                <a href="#" class="sidebar-setting">Settings ⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>View Submission (Auto-Evaluated)</h1>
+                <div class="profile-box">
+                    <span>User</span>
+                </div>
+            </header>
+
+            <!-- Auto-Evaluation Summary -->
+            <section class="form-section">
+
+                <div class="section-header">
+                    <h2>Auto-Evaluated Results</h2>
+                    <p style="color: #666; font-size: 14px;">✅ This exam has been automatically evaluated. 1 mark per correct answer.</p>
+                </div>
+
+                <div class="question-card" style="background:#e8f5e9; border-left: 4px solid #4caf50;">
+                    <h4>Exam Summary</h4>
+                    <p><strong>Score:</strong> <span id="summaryScore">--</span> / <span id="summaryTotal">--</span></p>
+                    <p><strong>Percentage:</strong> <span id="summaryPercentage">--</span>%</p>
+                    <p><strong>Status:</strong> <span style="color: #4caf50; font-weight: bold;">✓ Graded</span></p>
+                </div>
+
+            </section>
+
+            <!-- Questions Section -->
+            <section class="form-section">
+
+                <div class="section-header">
+                    <h2>Question Review</h2>
+                </div>
+
+                <div id="questionsContainer">
+                    <!-- Questions will be dynamically loaded here -->
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+    <script src="../../js//teacher/evaluate-submission.js"></script>
+    <script src="../../js/common.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results</title>
+
+    <link rel="stylesheet" href="../../css/student-dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Exam Portal</h2>
+                <p>Student Panel</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="viewExams.html">View Exams</a>
+                <a href="my-results.html" class="active">My Results</a>
+                <a href="profile.html">Profile</a>
+                <a href="../login.html">Logout</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-setting dark-toggle">Dark Mode 🌙</a>
+                <a href="#" class="sidebar-setting">Help ❓</a>
+                <a href="#" class="sidebar-setting">Settings ⚙️</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+                <h1>My Results</h1>
+                <div class="profile-box"></div>
+            </header>
+
+            <!-- Results Section -->
+            <section class="view-results">
+
+                <h2>Exam Performance</h2>
+
+                <!-- This will be filled dynamically using JavaScript -->
+                <div class="result-grid"></div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/common.js"></script>
+    <script src="../../js/student/result.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Details</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: aliceblue;
+        }
+
+        .login-card {
+            background-color: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-card hr {
+            border: none;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0;
+        }
+
+        .text {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bolder;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #2575fc;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d5edc;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2575fc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="text">Loading...</div>
+
+        <form id="loginform">
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <hr>
+
+        <div class="back">
+            <a href="../index.html">Back to homepage</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const params = new URLSearchParams(window.location.search);
+            const role = params.get("role");
+
+            const textDiv = document.querySelector(".text");
+            const form = document.getElementById("loginform");
+
+            // ❌ No role → block access
+            if (!role) {
+                textDiv.innerText = "Access denied. Please login from homepage.";
+                form.style.display = "none";
+                return;
+            }
+
+            // ✅ Set heading
+            textDiv.innerText = `Please login using your ${role} credentials`;
+
+            // ✅ LOGIN HANDLER
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value.trim();
+
+                if (!email || !password) {
+                    alert("All fields are required");
+                    return;
+                }
+
+                try {
+                    const response = await fetch("http://localhost:5000/api/auth/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        alert(data.message || "Login failed");
+                        return;
+                    }
+
+                    //  Store token + user
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("user", JSON.stringify(data.user));
+
+                    //  Redirect based on role
+                    window.location.href = `../pages/${data.user.role}/dashboard.html`;
+
+                } catch (error) {
+                    console.error(error);
+                    alert("Server error");
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
